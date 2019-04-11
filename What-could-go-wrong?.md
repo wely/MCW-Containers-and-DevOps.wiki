@@ -35,6 +35,8 @@ persistentvolumeclaims is forbidden: User "system:serviceaccount:kube-system:kub
 close
 warning
 secrets is forbidden: User "system:serviceaccount:kube-system:kubernetes-dashboard" cannot list secrets in the namespace "default""
+
+
 There's possibility that you have rbac enabled. in this case, here's the resolution: 
 If  AKS cluster uses RBAC, a ClusterRoleBinding must be created before you can correctly access the dashboard. By default, the Kubernetes dashboard is deployed with minimal read access and displays RBAC access errors. The Kubernetes dashboard does not currently support user-provided credentials to determine the level of access, rather it uses the roles granted to the service account. 
 •	Create cluster binding for RBAC-enabled clusters 
